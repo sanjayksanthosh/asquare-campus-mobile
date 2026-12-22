@@ -24,7 +24,7 @@ class ApiResult<T> {
 }
 
 /// Compile-time API URL. Production builds set this with --dart-define.
-const configuredApiUrl = String.fromEnvironment('EDUFLOW_API_URL');
+const configuredApiUrl = String.fromEnvironment('ASQUARE_CAMPUS_API_URL');
 
 /// A leading slash is relative to the document, which would resolve against
 /// Flutter's `/mobile/` base href. Always turn it into an absolute URL.
@@ -34,7 +34,7 @@ String absoluteApiUrl(String url) =>
 String defaultApiUrl() {
   if (configuredApiUrl.isNotEmpty) return configuredApiUrl;
   if (kIsWeb) return 'https://lms.asquaretechnologiesweb.com/api';
-  // Default to production API for mobile builds; use --dart-define=EDUFLOW_API_URL for local/dev overrides.
+  // Default to production API for mobile builds; use --dart-define=ASQUARE_CAMPUS_API_URL for local/dev overrides.
   return 'https://lms.asquaretechnologiesweb.com/api';
 }
 
